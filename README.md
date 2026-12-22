@@ -1,6 +1,6 @@
 # Huy Portfolio
 
-Static site. No build step. Files: `index.html`, `assets/css/style.css`, `assets/js/main.js`, `assets/banners/*.svg`.
+Static site. No build step. Files: `index.html`, `assets/css/style.css`, `assets/js/main.js`, `assets/banners/*.svg`, `404.html`.
 
 ## Preview locally
 
@@ -27,7 +27,8 @@ Then in the repo: Settings > Pages > Source: "Deploy from a branch", branch `mai
 
 ## Edit content
 
-- Text (EN and VI): dictionary `T` in `assets/js/main.js`.
-- Project cards: array `REPOS` in the same file.
+- English text and project cards: `index.html`.
+- Vietnamese text: dictionary `VI` in `assets/js/main.js`, matched by `data-i18n` key.
+- If the site URL changes: update `og:*` and `canonical` in `index.html`, and the paths in `404.html`.
 - Banners: see `PROMPTS.md`.
 - Colors: CSS variables at the top of `assets/css/style.css`.
