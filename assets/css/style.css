@@ -88,11 +88,18 @@ h3{font-size:20px;font-weight:700;line-height:1.25}
 .c-blue{background:var(--blue)} .c-lav{background:var(--lav)} .c-mint{background:var(--mint)} .c-peach{background:var(--peach)}
 
 .featured{margin-bottom:20px}
+.main-projects{margin-bottom:20px}
+.main-project header{padding:24px 28px}
+.main-project h3{font-size:28px}
+.main-project header p{margin:4px 0 0;font-weight:600}
+.main-project .feature-body{flex:1}
+.points{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--body)}
+.main-project .more{margin-top:auto}
 .sub{margin:12px 0 0;color:var(--muted)}
 ul.prose{margin:0;padding-left:20px}
 @media (min-width:860px){
   .featured{flex-direction:row}
-  .featured img{width:50%;aspect-ratio:auto;object-position:top left;border-bottom:0;border-right:1px solid var(--line)}
+  .featured img{width:40%;aspect-ratio:auto;object-position:top left;border-bottom:0;border-right:1px solid var(--line)}
   .featured .feature-body{flex:1;justify-content:center}
 }
 
