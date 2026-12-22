@@ -43,7 +43,6 @@
     'dl.text': 'Trang hướng dẫn không chính thức, song ngữ Anh – Việt, cho game Deadlock của Valve: tướng, trang bị, bản đồ, tier list, bản cập nhật và tra cứu người chơi. GitHub Actions cập nhật dữ liệu game mỗi ngày.',
     'dl.note': 'Làm với sự hỗ trợ của AI. Nội dung hướng dẫn chủ yếu phỏng theo Deadlock Wiki, dữ liệu game lấy từ deadlock-api.com.',
     'dl.live': 'Mở trang', 'dl.code': 'Mã nguồn',
-    'repo.TH_app': 'Ứng dụng web Vue, đã triển khai thực tế trên Vercel.',
     'repo.JobTrackerFE': 'Giao diện của ứng dụng theo dõi tiến trình ứng tuyển.',
     'repo.JobTrackBE': 'Back end Java vận hành ứng dụng theo dõi việc làm.',
     'repo.EisenhowerMobileApp': 'Ứng dụng Android bằng Kotlin xây dựng theo ma trận Eisenhower.',
