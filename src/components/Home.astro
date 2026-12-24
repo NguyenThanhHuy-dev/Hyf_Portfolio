@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { en, vi, links } from '../content.js';
+const { lang } = Astro.props;
+const t = { en, vi }[lang];
+const p = t.projects;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const files = import.meta.glob('../images/*.{webp,jpg}', { eager: true, import: 'default' });
+const img = (name) => files[`../images/${name}`] ?? files[`../images/${name}-${lang}.webp`] ?? files[`../images/${name}.webp`];
+const strip = [
+  ['deadlock-hero', p.deadlock.altHero, 'deadlock'],
+  ['eisenhower-main-dark', p.eisenhower.altDark, 'eisenhower'],
+  ['adhd-pomodoro', p.adhd.altTimer, 'adhd'],
+  ['deadlock-tiers', p.deadlock.altTiers, 'deadlock'],
+  ['dayline', p.dayline.alt, 'dayline'],
+];
+---
+<Base lang={lang} title={t.title} description={t.description}>
+  <a class="skip" href="#main">{t.skip}</a>
+  <div class="opening">
+    <header class="top wrap">
+      <nav aria-label={t.navLabel}>
+        <a href="#work">{t.nav.work}</a>
+        <a href="#projects">{t.nav.projects}</a>
+        <a href="#about">{t.nav.about}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <a class="lang" href={lang === 'en' ? `${base}vi/` : base} hreflang={lang === 'en' ? 'vi' : 'en'} lang={lang === 'en' ? 'vi' : 'en'}>{t.otherLang}</a>
+    </header>
+    <div class="hero wrap">
+      <h1>{t.hero.title}</h1>
+      <div class="hero-side">
+        <p>{t.hero.text}</p>
+        <p class="actions">
+          <a class="button" href={`mailto:${links.email}`}>{t.hero.email}</a>
+          <a class="link" href={base + t.hero.resumeFile}>{t.hero.resume}</a>
+        </p>
+      </div>
+    </div>
+    <ul class="strip" aria-label={t.hero.strip}>
+      {strip.map(([name, alt, id]) => (
+        <li><a href={`#${id}`}><Image src={img(name)} alt={alt} height={920} loading="eager" /></a></li>
+      ))}
+    </ul>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <section id="work" class="wrap section">
+      <h2>{t.work.title}</h2>
+      {t.work.jobs.map((job) => (
+        <article class="job">
+          <div class="job-head">
+            <h3>{job.name}</h3>
+            <p>{job.role}<br />{job.dates}</p>
+            <a class="link" href={job.url}>{job.link}</a>
+          </div>
+          <div class="job-body">
+            <p class="intro">{job.intro}</p>
+            <dl>
+              {job.parts.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+            </dl>
+            <p class="stack">{job.stack}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="wrap">{p.title}</h2>
+      <div class="panels">
+        <article id="deadlock" class="panel deadlock">
+          <div class="panel-text">
+            <h3>Deadlock Guide</h3>
+            <div>
+              <p>{p.deadlock.text}</p>
+              <p class="stack">{p.deadlock.stack}</p>
+              <p class="actions">
+                <a class="button" href={`${links.deadlock}/${lang}/`}>{p.deadlock.open}</a>
+                <a class="link" href={`${links.github}/deadlock_fibonancii`}>{p.code}</a>
+              </p>
+              <p class="note">{p.deadlock.note}</p>
+            </div>
+          </div>
+          <div class="stage">
+            <Image class="wide" src={img('deadlock')} alt={p.deadlock.alt} widths={[700, 1200, 2000]} sizes="(max-width: 760px) 95vw, 72vw" />
+            <Image class="phone" src={img('deadlock-map')} alt={p.deadlock.altPhone} widths={[300, 600]} sizes="(max-width: 760px) 34vw, 260px" />
+          </div>
+        </article>
+
+        <article id="adhd" class="panel half adhd">
+          <div class="panel-text">
+            <h3>ADHD Focus</h3>
+            <p>{p.adhd.text}</p>
+            <p class="stack">{p.adhd.stack}</p>
+            <p class="actions"><a class="link" href={`${links.github}/ADHDProject`}>{p.code}</a></p>
+          </div>
+          <Image class="shot" src={img('adhd')} alt={p.adhd.alt} widths={[600, 1000, 1440]} sizes="(max-width: 900px) 95vw, 48vw" />
+        </article>
+
+        <article id="dayline" class="panel half dayline">
+          <div class="panel-text">
+            <h3>dayline</h3>
+            <p>{p.dayline.text}</p>
+            <p class="stack">{p.dayline.stack}</p>
+            <p class="actions">
+              <a class="button" href={links.dayline}>{p.dayline.open}</a>
+              <a class="link" href={`${links.github}/dayline`}>{p.code}</a>
+            </p>
+          </div>
+          <Image class="shot" src={img('dayline')} alt={p.dayline.alt} widths={[600, 1000, 1800]} sizes="(max-width: 900px) 95vw, 48vw" />
+        </article>
+
+        <article id="eisenhower" class="panel eisenhower">
+          <div class="panel-text">
+            <h3>Eisenhower To-Do</h3>
+            <p>{p.eisenhower.text}</p>
+            <p class="stack">{p.eisenhower.stack}</p>
+            <p class="actions"><a class="link" href={`${links.github}/EisenhowerMobileApp`}>{p.code}</a></p>
+          </div>
+          <div class="phones">
+            <Image src={img('eisenhower-main')} alt={p.eisenhower.alt} widths={[360, 720]} sizes="(max-width: 900px) 45vw, 300px" />
+            <Image src={img('eisenhower-add-task')} alt={p.eisenhower.altAdd} widths={[360, 720]} sizes="(max-width: 900px) 45vw, 300px" />
+          </div>
+        </article>
+      </div>
+
+      <div class="wrap small">
+        <h3>{p.more}</h3>
+        <ul>
+          {p.small.map((s) => (
+            <li>
+              <h4>{s.name}</h4>
+              <p>{s.text}</p>
+              <p class="actions">{s.links.map(([label, url]) => <a class="link" href={url} aria-label={`${s.name}, ${label}`}>{label}</a>)}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="link" href={`${links.github}?tab=repositories`}>{p.all}</a>
+      </div>
+    </section>
+
+    <section id="about" class="wrap section about">
+      <h2>{t.about.title}</h2>
+      <div class="about-text">
+        <Image src={img('avatar.jpg')} alt={t.about.alt} width={108} height={108} />
+        {t.about.text.map((text) => <p>{text}</p>)}
+      </div>
+      <div class="about-lists">
+        {[[t.about.toolsTitle, t.about.tools], [t.about.freelanceTitle, t.about.freelance]].map(([title, rows]) => (
+          <div>
+            <h3>{title}</h3>
+            <dl>{rows.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <div class="wrap">
+      <h2>{t.contact.title}</h2>
+      <p>{t.contact.text}</p>
+      <a class="email" href={`mailto:${links.email}`}>{links.email}</a>
+      <p class="actions">
+        <a class="link" href={links.github}>GitHub</a>
+        <a class="link" href={base + t.hero.resumeFile}>{t.hero.resume}</a>
+      </p>
+    </div>
+  </footer>
+</Base>

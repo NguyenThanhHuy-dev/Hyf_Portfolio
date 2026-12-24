@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Base lang="en" title="Page not found" index={false}>
+  <main class="contact lost">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p>This address does not exist. <span lang="vi">Địa chỉ này không tồn tại.</span></p>
+      <a class="button" href={base}>Go to the home page</a>
+    </div>
+  </main>
+</Base>
