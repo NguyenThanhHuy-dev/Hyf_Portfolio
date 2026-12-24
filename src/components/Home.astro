@@ -18,16 +18,16 @@ const strip = [
 ---
 <Base lang={lang} title={t.title} description={t.description}>
   <a class="skip" href="#main">{t.skip}</a>
-  <div class="opening">
-    <header class="top wrap">
-      <nav aria-label={t.navLabel}>
-        <a href="#work">{t.nav.work}</a>
-        <a href="#projects">{t.nav.projects}</a>
-        <a href="#about">{t.nav.about}</a>
-        <a href="#contact">{t.nav.contact}</a>
-      </nav>
-      <a class="lang" href={lang === 'en' ? `${base}vi/` : base} hreflang={lang === 'en' ? 'vi' : 'en'} lang={lang === 'en' ? 'vi' : 'en'}>{t.otherLang}</a>
-    </header>
+  <header class="top" data-tone="pine">
+    <nav aria-label={t.navLabel}>
+      <a href="#work">{t.nav.work}</a>
+      <a href="#projects">{t.nav.projects}</a>
+      <a href="#about">{t.nav.about}</a>
+      <a href="#contact">{t.nav.contact}</a>
+    </nav>
+    <a class="lang" aria-label={t.otherLang} href={lang === 'en' ? `${base}vi/` : base} hreflang={lang === 'en' ? 'vi' : 'en'} lang={lang === 'en' ? 'vi' : 'en'}><span class="full">{t.otherLang}</span><span class="short">{lang === 'en' ? 'VI' : 'EN'}</span></a>
+  </header>
+  <div class="opening" data-tone="pine">
     <div class="hero wrap">
       <h1>{t.hero.title}</h1>
       <div class="hero-side">
@@ -69,7 +69,7 @@ const strip = [
     <section id="projects" class="section">
       <h2 class="wrap">{p.title}</h2>
       <div class="panels">
-        <article id="deadlock" class="panel deadlock">
+        <article id="deadlock" data-tone="deadlock" class="panel deadlock">
           <div class="panel-text">
             <h3>Deadlock Guide</h3>
             <div>
@@ -88,7 +88,7 @@ const strip = [
           </div>
         </article>
 
-        <article id="adhd" class="panel half adhd">
+        <article id="adhd" data-tone="adhd" class="panel half adhd">
           <div class="panel-text">
             <h3>ADHD Focus</h3>
             <p>{p.adhd.text}</p>
@@ -98,7 +98,7 @@ const strip = [
           <Image class="shot" src={img('adhd')} alt={p.adhd.alt} widths={[600, 1000, 1440]} sizes="(max-width: 900px) 95vw, 48vw" />
         </article>
 
-        <article id="dayline" class="panel half dayline">
+        <article id="dayline" data-tone="dayline" class="panel half dayline">
           <div class="panel-text">
             <h3>dayline</h3>
             <p>{p.dayline.text}</p>
@@ -111,7 +111,7 @@ const strip = [
           <Image class="shot" src={img('dayline')} alt={p.dayline.alt} widths={[600, 1000, 1800]} sizes="(max-width: 900px) 95vw, 48vw" />
         </article>
 
-        <article id="eisenhower" class="panel eisenhower">
+        <article id="eisenhower" data-tone="eisenhower" class="panel eisenhower">
           <div class="panel-text">
             <h3>Eisenhower To-Do</h3>
             <p>{p.eisenhower.text}</p>
@@ -140,7 +140,8 @@ const strip = [
       </div>
     </section>
 
-    <section id="about" class="wrap section about">
+    <section id="about" class="section about" data-tone="mist">
+      <div class="wrap about-grid">
       <h2>{t.about.title}</h2>
       <div class="about-text">
         <Image src={img('avatar.jpg')} alt={t.about.alt} width={108} height={108} />
@@ -154,10 +155,11 @@ const strip = [
           </div>
         ))}
       </div>
+      </div>
     </section>
   </main>
 
-  <footer id="contact" class="contact">
+  <footer id="contact" class="contact" data-tone="pine">
     <div class="wrap">
       <h2>{t.contact.title}</h2>
       <p>{t.contact.text}</p>
@@ -169,3 +171,5 @@ const strip = [
     </div>
   </footer>
 </Base>
+
+<script src="../scripts/home.js"></script>

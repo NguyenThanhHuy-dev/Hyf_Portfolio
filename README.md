@@ -1,6 +1,6 @@
 # Huy Portfolio
 
-One-page portfolio in English (`/`) and Vietnamese (`/vi/`), built with Astro. The pages ship no JavaScript.
+One-page portfolio in English (`/`) and Vietnamese (`/vi/`), built with Astro.
 
 ## Run locally
 
@@ -15,6 +15,7 @@ npm run dev
 
 - Text in both languages: `src/content.js`.
 - Page structure: `src/components/Home.astro`.
+- Header color and moving strip: `src/scripts/home.js`.
 - Colors and layout: `src/styles/site.css`.
 - Screenshots: `src/images/`. A file ending in `-en` or `-vi` shows only on that language.
 - Site address: `site` and `base` in `astro.config.mjs`.
