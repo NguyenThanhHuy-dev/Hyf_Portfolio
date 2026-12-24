@@ -10,6 +10,10 @@ addEventListener('scroll', tone, { passive: true });
 addEventListener('resize', tone);
 tone();
 
+// The back to top button shows once the opening is out of view.
+const toTop = document.querySelector('.to-top');
+new IntersectionObserver(([entry]) => toTop.classList.toggle('away', entry.isIntersecting)).observe(document.querySelector('.opening'));
+
 // The strip moves by itself. It stops under the mouse, a finger or keyboard focus, and can still be scrolled by hand.
 const SPEED = 40; // px per second
 const strip = document.querySelector('.strip');

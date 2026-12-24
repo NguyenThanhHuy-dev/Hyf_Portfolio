@@ -12,6 +12,7 @@ export const en = {
   description: 'Online stores, web apps and Android apps by Nguyễn Thành Huy, a fullstack developer working with Magento 2, Vue, React and Kotlin.',
   skip: 'Skip to content',
   navLabel: 'Page sections',
+  toTop: 'Back to top',
   nav: { work: 'Work', projects: 'Projects', about: 'About', contact: 'Contact' },
   otherLang: 'Tiếng Việt',
   hero: {
@@ -111,6 +112,7 @@ export const vi = {
   description: 'Website bán hàng, ứng dụng web và ứng dụng Android của Nguyễn Thành Huy, lập trình viên fullstack làm việc với Magento 2, Vue, React và Kotlin.',
   skip: 'Tới nội dung chính',
   navLabel: 'Các phần của trang',
+  toTop: 'Lên đầu trang',
   nav: { work: 'Công việc', projects: 'Dự án', about: 'Giới thiệu', contact: 'Liên hệ' },
   otherLang: 'English',
   hero: {

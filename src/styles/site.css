@@ -71,9 +71,19 @@ h4, dt { font-size: 1.0625rem; font-weight: 650; }
 h1 { font-size: clamp(2.375rem, 5.3vw, 4.75rem); letter-spacing: -0.03em; }
 .hero-side { display: grid; gap: 24px; font-size: 1.125rem; }
 
-.strip { --edge: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); display: flex; gap: 20px; overflow-x: auto; padding: 8px var(--edge) 40px; scrollbar-width: none; }
+.strip { --edge: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); display: flex; gap: 20px; overflow-x: auto; margin-top: -32px; padding: 40px var(--edge) 56px; scrollbar-width: none; }
 .strip li { flex: none; }
-.strip a { display: block; border-radius: 14px; }
+.strip a { display: block; border-radius: 14px; transition: translate 0.2s, scale 0.2s, box-shadow 0.2s; }
+.strip a[href='#deadlock'] { --glow: #f7b24a; }
+.strip a[href='#eisenhower'] { --glow: #7cc8ec; }
+.strip a[href='#adhd'] { --glow: #a598fa; }
+.strip a[href='#dayline'] { --glow: #f9ad74; }
+/* Like a raised button: a thick lower edge and a glow in the project's color. */
+.strip a:is(:hover, :focus-visible) {
+  translate: 0 -12px;
+  box-shadow: 0 10px 0 color-mix(in srgb, var(--glow) 55%, #000), 0 0 0 2px var(--glow), 0 0 36px color-mix(in srgb, var(--glow) 50%, transparent);
+}
+.strip a:active { translate: 0 -3px; scale: 0.99; box-shadow: 0 2px 0 color-mix(in srgb, var(--glow) 55%, #000), 0 0 0 2px var(--glow); }
 .strip img { height: clamp(250px, 44vh, 460px); width: auto; max-width: none; border-radius: 14px; }
 @media (prefers-reduced-motion: no-preference) {
   .strip li { animation: arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
@@ -138,6 +148,17 @@ dd { margin-top: 4px; max-width: 34em; color: var(--muted); }
 .lost { min-height: 100vh; display: grid; align-content: center; }
 .lost .wrap { width: 100%; }
 
+.to-top {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 9;
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--butter); color: var(--ink);
+  box-shadow: 0 4px 0 #a5862c, 0 8px 20px #0b262040; transition: translate 0.2s, box-shadow 0.2s, opacity 0.2s, visibility 0.2s;
+}
+.to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:hover { translate: 0 -3px; box-shadow: 0 7px 0 #a5862c, 0 12px 24px #0b262050; }
+.to-top:active { translate: 0 3px; box-shadow: 0 1px 0 #a5862c; }
+.to-top:focus-visible { outline-offset: -6px; border-radius: 50%; }
+.to-top.away { opacity: 0; visibility: hidden; translate: 0 12px; }
+
 @media (max-width: 900px) {
   .hero, .job, .eisenhower, .about-grid, .deadlock .panel-text { grid-template-columns: minmax(0, 1fr); }
   .half { grid-column: 1 / -1; }
@@ -157,4 +178,4 @@ dd { margin-top: 4px; max-width: 34em; color: var(--muted); }
   .top { padding-inline: 16px; font-size: 0.875rem; }
   .top nav { gap: 10px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .top { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .top, .strip a, .to-top { transition: none; } .strip a:is(:hover, :focus-visible, :active) { translate: none; scale: none; } }
