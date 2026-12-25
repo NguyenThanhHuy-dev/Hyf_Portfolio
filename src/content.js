@@ -3,7 +3,7 @@ const github = 'https://github.com/NguyenThanhHuy-dev';
 export const links = {
   github,
   email: 'gtp110099@gmail.com',
-  deadlock: 'https://deadlockguide.pages.dev',
+  deadlock: 'https://deadlock.nguyenthanhhuy.online',
   dayline: 'https://nguyenthanhhuy-dev.github.io/dayline/',
 };
 
